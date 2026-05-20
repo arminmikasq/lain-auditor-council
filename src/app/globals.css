@@ -1,0 +1,126 @@
+@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700;800&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #06080f;
+  --bg-soft: #0c1020;
+  --panel: rgba(255, 255, 255, 0.03);
+  --panel-border: rgba(255, 255, 255, 0.07);
+  --text: #e6e9f2;
+  --text-dim: #8b91a8;
+  --cyan: #22d3ee;
+  --rose: #f43f5e;
+  --purple: #a855f7;
+  --amber: #fbbf24;
+  --green: #4ade80;
+}
+
+html, body { background: var(--bg); color: var(--text); font-family: "Inter", system-ui, sans-serif; }
+
+body {
+  background-image:
+    radial-gradient(circle at 15% 10%, rgba(34, 211, 238, 0.08), transparent 40%),
+    radial-gradient(circle at 85% 90%, rgba(168, 85, 247, 0.07), transparent 40%),
+    radial-gradient(circle at 50% 50%, rgba(244, 63, 94, 0.04), transparent 50%);
+  min-height: 100vh;
+}
+
+.font-mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
+
+.glass {
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  backdrop-filter: blur(12px);
+  border-radius: 0.875rem;
+}
+
+.glass-strong {
+  background: rgba(12, 16, 32, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(20px);
+  border-radius: 1rem;
+}
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  padding: 0.625rem 1.25rem; border-radius: 0.625rem; font-weight: 600;
+  cursor: pointer; transition: all 0.15s ease; font-size: 0.9rem;
+  border: 1px solid transparent;
+}
+.btn-primary {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  padding: 0.625rem 1.25rem; border-radius: 0.625rem; font-weight: 600;
+  cursor: pointer; transition: all 0.15s ease; font-size: 0.9rem;
+  background: linear-gradient(135deg, var(--cyan), var(--purple));
+  color: #06080f; border: 1px solid transparent;
+}
+.btn-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(34, 211, 238, 0.3); }
+.btn-primary:disabled { opacity: 0.5; cursor: not-allowed; transform: none; box-shadow: none; }
+
+.btn-ghost {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  padding: 0.5rem 1rem; border-radius: 0.5rem; font-weight: 500;
+  cursor: pointer; transition: all 0.15s ease; font-size: 0.85rem;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text); border: 1px solid var(--panel-border);
+}
+.btn-ghost:hover { background: rgba(255, 255, 255, 0.08); }
+
+.code-area {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid var(--panel-border);
+  border-radius: 0.625rem;
+  padding: 0.875rem;
+  color: #d6daea;
+  resize: vertical;
+}
+.code-area:focus { outline: none; border-color: var(--cyan); }
+
+.scanline {
+  background: linear-gradient(transparent 50%, rgba(34, 211, 238, 0.03) 50%);
+  background-size: 100% 4px;
+  pointer-events: none;
+}
+
+@keyframes typingDot {
+  0%, 60%, 100% { opacity: 0.3; transform: translateY(0); }
+  30% { opacity: 1; transform: translateY(-2px); }
+}
+.typing-dot { animation: typingDot 1.2s infinite; display: inline-block; }
+.typing-dot:nth-child(2) { animation-delay: 0.15s; }
+.typing-dot:nth-child(3) { animation-delay: 0.3s; }
+
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 0 0 currentColor; }
+  50% { box-shadow: 0 0 0 6px transparent; }
+}
+.pulse-glow { animation: pulseGlow 1.5s infinite; }
+
+.markdown-body h1, .markdown-body h2, .markdown-body h3 {
+  font-weight: 700; margin-top: 0.6rem; margin-bottom: 0.3rem;
+}
+.markdown-body h1 { font-size: 1.05rem; }
+.markdown-body h2 { font-size: 1rem; }
+.markdown-body h3 { font-size: 0.95rem; }
+.markdown-body p { margin: 0.4rem 0; }
+.markdown-body ul, .markdown-body ol { margin: 0.4rem 0 0.4rem 1.25rem; }
+.markdown-body code {
+  font-family: "JetBrains Mono", monospace;
+  background: rgba(255, 255, 255, 0.06);
+  padding: 0.05rem 0.3rem;
+  border-radius: 0.25rem;
+  font-size: 0.8em;
+}
+.markdown-body strong { color: white; }
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: rgba(255,255,255,0.03); }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.12); border-radius: 4px; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }

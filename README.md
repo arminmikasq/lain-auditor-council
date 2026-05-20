@@ -1,5 +1,7 @@
 # Lain Auditor Council
 
+> 🔗 **Live demo**: https://lain-auditor-council.vercel.app
+
 Multi-agent smart contract review powered by **MiMo v2.5 Pro**. Paste a Solidity contract and three AI agents debate it live, streamed token-by-token via SSE. A fourth agent delivers the verdict.
 
 ## The Council
